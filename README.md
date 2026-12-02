@@ -26,6 +26,13 @@ ansible-playbook playbooks/main_playbook.yml --limit <host> --check
 ansible-playbook playbooks/main_playbook.yml --limit <host>
 ```
 
+Test run inside a RHEL 9 container (the container hardens itself; own inventory and group `cis_rhel9_container`, settings from ansible-lockdown's molecule tests):
+
+```bash
+ansible-playbook playbooks/main_playbook.yml -i sysconfig/container.yml --check
+ansible-playbook playbooks/main_playbook.yml -i sysconfig/container.yml
+```
+
 ## Baseline decisions
 
 - All Level 2 rules off; target is Level 1.

@@ -1,0 +1,9 @@
+---
+# Test only: the container this runs in, as its own CIS group (nothing shared with cis_rhel9_host).
+# Run: ansible-playbook playbooks/main_playbook.yml -i sysconfig/container.yml
+cis:
+  children:
+    cis_rhel9_container:
+      hosts:
+        localhost:
+          ansible_connection: local

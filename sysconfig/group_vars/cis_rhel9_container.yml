@@ -1,0 +1,88 @@
+---
+# Test only: CIS RHEL 9 Level 1 inside a RHEL 9 container. Only values that differ from the role's defaults.
+# Not needed here: the role finds the container itself (podman fact), sets system_is_container and loads its
+# vars/is_container.yml (mounts, AIDE, grubby, crypto policy, firewall, SELinux); skip_reboot and
+# rhel9cis_disruption_high: false are already the role defaults.
+
+# Container
+rhel9cis_allow_authselect_updates: false   # authselect does not work in a minimal container (lockdown molecule/default)
+
+# Site
+rhel9cis_sshd_allowusers: "frqadmin sysadmin"
+rhel9cis_warning_banner: |4  # no backslashes (1.7.x)
+    ==============================================
+     █████╗ ███████╗██████╗  ██████╗ ███╗   ██╗
+    ██╔══██╗██╔════╝██╔══██╗██╔═══██╗████╗  ██║
+    ███████║█████╗  ██████╔╝██║   ██║██╔██╗ ██║
+    ██╔══██║██╔══╝  ██╔══██╗██║   ██║██║╚██╗██║
+    ██║  ██║███████╗██║  ██║╚██████╔╝██║ ╚████║
+    ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═══╝
+          lab server
+
+# Decisions, as on the RHEL 9 hosts
+rhel9cis_pam_faillock_deny: 3        # lock after 3 bad passwords
+rhel9cis_force_user_maxdays: true    # 365-day max age on existing users
+rhel9cis_ipv6_required: false        # IPv6 not used
+
+# Level 1 off
+rhel9cis_rule_3_3_1: false    # ip forwarding: Podman ports
+rhel9cis_rule_1_2_2_1: false  # dnf update: patching is its own change
+rhel9cis_rule_1_2_1_3: false  # repo_gpgcheck: Red Hat repo index is not signed
+
+# Level 2 off (all but 3.2.x, which RHEL 10 applies as Level 1)
+rhel9cis_rule_1_1_1_6: false  # squashfs
+rhel9cis_rule_1_1_1_7: false
+rhel9cis_rule_1_1_2_3_1: false
+rhel9cis_rule_1_1_2_4_1: false
+rhel9cis_rule_1_1_2_5_1: false
+rhel9cis_rule_1_1_2_6_1: false
+rhel9cis_rule_1_1_2_7_1: false
+rhel9cis_rule_1_3_1_5: false
+rhel9cis_rule_1_8_1: false  # GDM: servers have no desktop
+rhel9cis_rule_2_1_20: false
+rhel9cis_rule_2_2_2: false
+rhel9cis_rule_5_1_10: false
+rhel9cis_rule_5_1_11: false
+rhel9cis_rule_5_2_4: false    # sudo password: breaks Ansible become
+rhel9cis_rule_5_3_3_1_3: false
+rhel9cis_rule_5_4_1_2: false
+rhel9cis_rule_5_4_3_1: false
+rhel9cis_rule_6_3_1_1: false  # 6.3.x auditd
+rhel9cis_rule_6_3_1_2: false
+rhel9cis_rule_6_3_1_3: false
+rhel9cis_rule_6_3_1_4: false
+rhel9cis_rule_6_3_2_1: false
+rhel9cis_rule_6_3_2_2: false
+rhel9cis_rule_6_3_2_3: false
+rhel9cis_rule_6_3_2_4: false
+rhel9cis_rule_6_3_3_1: false
+rhel9cis_rule_6_3_3_2: false
+rhel9cis_rule_6_3_3_3: false
+rhel9cis_rule_6_3_3_4: false
+rhel9cis_rule_6_3_3_5: false
+rhel9cis_rule_6_3_3_6: false
+rhel9cis_rule_6_3_3_7: false
+rhel9cis_rule_6_3_3_8: false
+rhel9cis_rule_6_3_3_9: false
+rhel9cis_rule_6_3_3_10: false
+rhel9cis_rule_6_3_3_11: false
+rhel9cis_rule_6_3_3_12: false
+rhel9cis_rule_6_3_3_13: false
+rhel9cis_rule_6_3_3_14: false
+rhel9cis_rule_6_3_3_15: false
+rhel9cis_rule_6_3_3_16: false
+rhel9cis_rule_6_3_3_17: false
+rhel9cis_rule_6_3_3_18: false
+rhel9cis_rule_6_3_3_19: false
+rhel9cis_rule_6_3_3_20: false
+rhel9cis_rule_6_3_3_21: false
+rhel9cis_rule_6_3_4_1: false
+rhel9cis_rule_6_3_4_2: false
+rhel9cis_rule_6_3_4_3: false
+rhel9cis_rule_6_3_4_4: false
+rhel9cis_rule_6_3_4_5: false
+rhel9cis_rule_6_3_4_6: false
+rhel9cis_rule_6_3_4_7: false
+rhel9cis_rule_6_3_4_8: false
+rhel9cis_rule_6_3_4_9: false
+rhel9cis_rule_6_3_4_10: false
